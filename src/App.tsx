@@ -17,7 +17,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter basename="/JWinsync">
+      <BrowserRouter basename="/JWinsync/">
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/browse" element={<BrowseProfiles />} />
