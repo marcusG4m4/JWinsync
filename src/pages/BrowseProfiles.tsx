@@ -8,6 +8,7 @@ import Navbar from "@/components/Navbar";
 import ProfileCard from "@/components/ProfileCard";
 import { supabase } from "@/lib/supabase";
 import { useQuery } from "@tanstack/react-query";
+import { mockProfiles } from "@/data/mockProfiles";
 
 const BrowseProfiles = () => {
   const [showFilters, setShowFilters] = useState(false);
@@ -21,7 +22,7 @@ const BrowseProfiles = () => {
   });
 
   // Busca os dados do Supabase
-  const { data: profiles = [], isLoading, error } = useQuery({
+  const { data: dbProfiles = [], isLoading, error } = useQuery({
     queryKey: ['profiles'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -32,6 +33,9 @@ const BrowseProfiles = () => {
       return data;
     }
   });
+
+  // Usa mockProfiles se o banco estiver vazio
+  const profiles = dbProfiles && dbProfiles.length > 0 ? dbProfiles : mockProfiles;
 
   const filteredProfiles = profiles.filter((p: any) => {
     if (searchTerm && !p.name.toLowerCase().includes(searchTerm.toLowerCase()) && !p.city.toLowerCase().includes(searchTerm.toLowerCase())) return false;
