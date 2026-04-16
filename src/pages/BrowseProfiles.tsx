@@ -154,7 +154,7 @@ const BrowseProfiles = () => {
           )}
 
           {/* Profile Grid */}
-          {!isLoading && !error && (
+          {!isLoading && (
             <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
               {filteredProfiles.map((profile: any, i: number) => (
                 <ProfileCard key={profile.id} profile={profile} index={i} />
@@ -162,7 +162,7 @@ const BrowseProfiles = () => {
             </div>
           )}
 
-          {!isLoading && !error && filteredProfiles.length === 0 && (
+          {!isLoading && filteredProfiles.length === 0 && (
             <div className="mt-16 text-center">
               <X className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <p className="text-lg text-muted-foreground">Nenhum perfil encontrado com esses filtros.</p>
